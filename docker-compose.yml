@@ -1,0 +1,21 @@
+# Single file: `docker compose up -d --build` (place next to Cargo.toml, Dockerfile and the src folder).
+# Then open http://<host>:8766 and configure everything in Settings > Connectors.
+services:
+  clearlogo-fallback:
+    build: .
+    container_name: clearlogo-fallback
+    restart: unless-stopped
+    ports:
+      - "8766:8766"        # web GUI
+      - "8765:8765"        # webhook Sonarr / Radarr
+    volumes:
+      - ./data:/data
+    environment:
+      TZ: Europe/Paris
+      # WEB_PASSWORD: "change-me"      # protects the web GUI (HTTP Basic, user "admin")
+      # Everything else is managed in the web GUI. Variables below override the saved settings at each start.
+      # UI_LANG: en
+      # PLEX_URL: http://192.168.1.10:32400
+      # PLEX_TOKEN: ""
+      # TMDB_KEY: ""
+      # WEBHOOK_SECRET: ""
