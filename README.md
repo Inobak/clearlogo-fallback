@@ -126,7 +126,6 @@ In the app: Settings › Connectors › **Create the webhook** in Sonarr / Radar
 - The web GUI and the webhook listen on all interfaces: set `WEB_PASSWORD` and `WEBHOOK_SECRET` if the ports are reachable from an untrusted network.
 - Log messages and the notes attached to titles are in English; the French interface translates the common ones.
 - The desktop demo mode calls no service.
-- The Shoko part has not been tested on a real server.
 
 ## License
 
